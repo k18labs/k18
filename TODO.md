@@ -55,7 +55,9 @@ Evidence: `tools/v6test.py` checks the IPv6 SYN-ACK MSS; `tools/k18test.sh` cove
 
 ### Brotli selection in `tools/pack.py`
 
-Evaluate brotli independently of the gzip `worth()` check. Some 1.5–3 KB assets can save a TCP record and at least 10% with brotli even when gzip falls just short. Also only add `br` when it reduces the number of wire segments; adding it for a one-byte win can add a duplicate response and 304 to `site.bin` without reducing segments.
+- [x] Evaluate Brotli independently of the gzip threshold and keep it only when it reduces wire records, as implemented in `tools/pack.py`.
+
+Evidence: `test/test_pack.py::BrotliSelectionTests` covers Brotli qualifying when gzip misses and omitting Brotli when it does not save another wire record.
 
 ## 0. Governance and project readiness
 
